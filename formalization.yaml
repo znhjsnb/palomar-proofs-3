@@ -15,8 +15,8 @@ project:
     necessity for composite u, lower-bound attainment at u = 2^k - 2, and Stijn Cambie's almost-all
     asymptotic f(n) = (1 + o(1))n are background context not formalized here).
     [Erdős Problem 649 (`Erdos649.erdos_649`)]
-    Let P(m) (`Nat.maxPrimeFac m`, copied verbatim from FormalConjecturesForMathlib/Data/Nat/MaxPrimeFac.lean)
-    denote the greatest prime factor of m > 1. `erdos_649` disproves the universal claim that for all
+    Let P(m) = `Nat.maxPrimeFac m`, imported directly from Mathlib (Mathlib.Data.Nat.MaxPrimeFac).
+    For m > 1, P(m) is the greatest prime divisor of m. `erdos_649` disproves the universal claim that for all
     distinct primes p != q there exists n with P(n) = p and P(n + 1) = q, via the elementary counterexample
     (p, q) = (2, 7) (since 2^k is never congruent to -1 mod 7). Excluding p = q weakens the negated
     universal claim and thus yields a strictly stronger refutation; prime p, q >= 2 ensures n > 1 so
@@ -83,8 +83,8 @@ related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on
   note: Uses verbatim theorem statements from FormalConjectures/ErdosProblems/459.lean and
-    FormalConjectures/ErdosProblems/649.lean and the verbatim helper definition Nat.maxPrimeFac
-    from FormalConjecturesForMathlib/Data/Nat/MaxPrimeFac.lean.
+    FormalConjectures/ErdosProblems/649.lean. The only helper defined locally in Challenge.lean
+    is Erdos459.f, taken verbatim from FormalConjectures/ErdosProblems/459.lean.
 - id: https://github.com/Woett/Lean-files/blob/main/ErdosProblem459.lean
   relationship: independent
   note: Prior external Lean 4 formalization linked in upstream FormalConjectures/ErdosProblems/459.lean
@@ -134,9 +134,10 @@ automation:
     Palomar evaluation.
 fidelity:
   divergences: >-
-    None known. All three theorem signatures match FormalConjectures/ErdosProblems/459.lean and
-    FormalConjectures/ErdosProblems/649.lean verbatim, and Nat.maxPrimeFac is copied verbatim from
-    FormalConjecturesForMathlib/Data/Nat/MaxPrimeFac.lean.
+    All three theorem signatures match FormalConjectures/ErdosProblems/459.lean and
+    FormalConjectures/ErdosProblems/649.lean verbatim. Mathlib's Nat.maxPrimeFac agrees pointwise
+    with FormalConjecturesForMathlib/Data/Nat/MaxPrimeFac.lean since maxPrimeFac 0 = 0,
+    maxPrimeFac 1 = 1, and maxPrimeFac n is the greatest prime divisor of n for n > 1.
 review:
   status: self-assessed
   reviewers:

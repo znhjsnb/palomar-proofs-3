@@ -26,23 +26,13 @@ This module collects three theorem statements from `google-deepmind/formal-conje
 - `Erdos459.erdos_459.variants.upper_tight` (from `FormalConjectures/ErdosProblems/459.lean`)
 - `Erdos649.erdos_649` (from `FormalConjectures/ErdosProblems/649.lean`)
 
-Together with the verbatim upstream helper definitions `Erdos459.f` and `Nat.maxPrimeFac`
-(from `FormalConjecturesForMathlib/Data/Nat/MaxPrimeFac.lean`).
+This module defines `Erdos459.f` verbatim from `FormalConjectures/ErdosProblems/459.lean`.
+It uses `Nat.maxPrimeFac` directly from Mathlib (`Mathlib.Data.Nat.MaxPrimeFac`), which agrees
+pointwise with the definition in `FormalConjecturesForMathlib/Data/Nat/MaxPrimeFac.lean`.
 See `formalization.yaml` for mathematical accounts, prior formalizations, and alignment.
 -/
 
 @[expose] public section
-
-namespace Nat
-
-/-- The greatest prime divisor of a natural number `n > 1`.
-
-Takes the junk value `0` for `n = 0` and `1` for `n = 1`. In `Erdos649.erdos_649`,
-`p` and `q` are primes (`≥ 2`), so any `n` with `n.maxPrimeFac = p` satisfies `n > 1`
-and the junk values at `0` and `1` cannot satisfy the equation. -/
-def maxPrimeFac (n : ℕ) : ℕ := if n = 1 then 1 else n.primeFactorsList.getLastI
-
-end Nat
 
 namespace Erdos459
 

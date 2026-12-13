@@ -27,61 +27,6 @@ Sorry-free Lean 4 / Mathlib proofs for `Erdos459.erdos_459`,
 
 @[expose] public section
 
-namespace Nat
-
-/-- The greatest prime divisor of a natural number `n > 1`.
-
-Takes the junk value `0` for `n = 0` and `1` for `n = 1`. -/
-def maxPrimeFac (n : ℕ) : ℕ := if n = 1 then 1 else n.primeFactorsList.getLastI
-
-private lemma maxPrimeFac_zero : maxPrimeFac 0 = 0 := by
-  simp [maxPrimeFac, List.getLastI]
-
-private lemma maxPrimeFac_one : maxPrimeFac 1 = 1 := rfl
-
-private lemma prime_maxPrimeFac_of_one_lt (n : ℕ) (h : 1 < n) :
-    Prime (maxPrimeFac n) := by
-  have hn : n.primeFactorsList ≠ [] := (primeFactorsList_ne_nil n).2 h
-  have hmem : n.primeFactorsList.getLast hn ∈ n.primeFactorsList := List.getLast_mem hn
-  have hprime : Prime (n.primeFactorsList.getLast hn) := prime_of_mem_primeFactorsList hmem
-  simpa [maxPrimeFac, h.ne', List.getLastI_eq_getLast?_getD,
-    List.getLast?_eq_getLast_of_ne_nil hn] using hprime
-
-private lemma maxPrimeFac_dvd : ∀ {n : ℕ}, maxPrimeFac n ∣ n
-  | 0 => by simp [maxPrimeFac_zero]
-  | 1 => by simp [maxPrimeFac_one]
-  | n + 2 => by
-    have hn : 1 < n + 2 := by omega
-    have hlist : (n + 2).primeFactorsList ≠ [] :=
-      (primeFactorsList_ne_nil (n + 2)).2 hn
-    have hmem : (n + 2).primeFactorsList.getLast hlist ∈ (n + 2).primeFactorsList :=
-      List.getLast_mem hlist
-    have hdvd : (n + 2).primeFactorsList.getLast hlist ∣ n + 2 :=
-      dvd_of_mem_primeFactorsList hmem
-    simpa [maxPrimeFac, hn.ne', List.getLastI_eq_getLast?_getD,
-      List.getLast?_eq_getLast_of_ne_nil hlist] using hdvd
-
-private lemma le_maxPrimeFac
-    {n p : ℕ} (hn : n ≠ 0) (hp : p.Prime) (h_dvd : p ∣ n) :
-    p ≤ maxPrimeFac n := by
-  have hmem : p ∈ n.primeFactorsList := (mem_primeFactorsList hn).2 ⟨hp, h_dvd⟩
-  have hlist : n.primeFactorsList ≠ [] := List.ne_nil_of_mem hmem
-  have hn_one : n ≠ 1 := ((primeFactorsList_ne_nil n).1 hlist).ne'
-  have hp_last : p ≤ n.primeFactorsList.getLast hlist :=
-    (primeFactorsList_sorted n).pairwise.rel_getLast hmem
-  simpa [maxPrimeFac, hn_one, List.getLastI_eq_getLast?_getD,
-    List.getLast?_eq_getLast_of_ne_nil hlist] using hp_last
-
-private lemma one_lt_maxPrimeFac_iff (n : ℕ) :
-    1 < maxPrimeFac n ↔ 1 < n := by
-  rcases lt_trichotomy n 1 with hn | rfl | hn
-  · simp only [Nat.lt_one_iff] at hn
-    simp [hn, maxPrimeFac_zero]
-  · simp [maxPrimeFac_one]
-  · simpa [hn] using (prime_maxPrimeFac_of_one_lt n hn).one_lt
-
-end Nat
-
 namespace Erdos459
 
 /--
@@ -138,7 +83,7 @@ theorem erdos_649 :
   intro hall
   obtain ⟨n, hn, hn'⟩ := hall 2 7 (by decide) (by decide) (by decide)
   have h1n : 1 < n := by
-    have := (Nat.one_lt_maxPrimeFac_iff n).mp (by omega)
+    have := Nat.one_lt_maxPrimeFac_iff.mp (by omega : 1 < n.maxPrimeFac)
     omega
   obtain ⟨k, hpow⟩ : ∃ k, n = 2 ^ k :=
     ⟨_, Nat.eq_prime_pow_of_unique_prime_dvd (by omega)
