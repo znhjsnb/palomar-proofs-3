@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Elementary Bounds for Erdős Problem 459 and Counterexample to Erdős Problem 649'
+  description: >-
+    This standalone Lean 4 (v4.35.0-rc2) / Mathlib package formalizes three elementary number-theoretic
+    theorems matching verbatim statements from google-deepmind/formal-conjectures
+    (FormalConjectures/ErdosProblems/459.lean and FormalConjectures/ErdosProblems/649.lean), using
+    no sorry and only standard axioms (propext, Classical.choice, Quot.sound).
+    [Erdős Problem 459 (`Erdos459.erdos_459`, `Erdos459.erdos_459.variants.upper_tight`)]
+    For `f u := sInf {v | u < v ∧ v.primeFactors ⊆ u.primeFactors}` (which for u >= 2 coincides with
+    the Erdős–Graham largest v such that no m in (u, v) is composed solely of primes dividing u * v),
+    `erdos_459` proves the elementary baseline estimate u + 2 <= f(u) <= u^2 for all u >= 2, and
+    `erdos_459.variants.upper_tight` proves that f(p) = p^2 whenever p is prime (sufficiency only;
+    necessity for composite u, lower-bound attainment at u = 2^k - 2, and Stijn Cambie's almost-all
+    asymptotic f(n) = (1 + o(1))n are background context not formalized here).
+    [Erdős Problem 649 (`Erdos649.erdos_649`)]
+    Let P(m) (`Nat.maxPrimeFac m`, copied verbatim from FormalConjecturesForMathlib/Data/Nat/MaxPrimeFac.lean)
+    denote the greatest prime factor of m > 1. `erdos_649` disproves the universal claim that for all
+    distinct primes p != q there exists n with P(n) = p and P(n + 1) = q, via the elementary counterexample
+    (p, q) = (2, 7) (since 2^k is never congruent to -1 mod 7). Excluding p = q weakens the negated
+    universal claim and thus yields a strictly stronger refutation; prime p, q >= 2 ensures n > 1 so
+    junk values of maxPrimeFac at 0 and 1 never apply. Background results such as Mahler's finiteness
+    bound and Alan Tong's stronger refutation for infinitely many q per fixed p are not formalized here.
+    This submission was prepared following upstream maintainer feedback on formal-conjectures PRs #9913
+    and #9914 requesting a Palomar entry (or Palomar editorial evaluation) for these research-solved
+    declarations.
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - '11A41'
+  - '11A51'
+sources:
+- title: Old and New Problems and Results in Combinatorial Number Theory
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  type: book
+  location: Monographies de L'Enseignement Mathématique 28 (1980), p. 91
+  relationship: background
+  author_endorsement: not-contacted
+  note: Poses Erdős Problem 459 asking for estimates of f(u).
+- title: 'Erdős Problem #459'
+  authors:
+  - Thomas F. Bloom
+  id: https://www.erdosproblems.com/459
+  type: web discussion
+  location: erdosproblems.com/459
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Pertains to Erdos459.erdos_459 and Erdos459.erdos_459.variants.upper_tight. Records the
+    equivalent definition of f(u), the elementary baseline estimate u + 2 <= f(u) <= u^2, and Stijn
+    Cambie's observation that f(p) = p^2 for prime p. Additional background remarks on the page
+    (lower-bound attainment at u = 2^k - 2 and Cambie's almost-all asymptotic f(n) = (1 + o(1))n)
+    are not formalized here.
+- title: Some problems in number theory
+  authors:
+  - Paul Erdős
+  type: paper
+  location: Octogon Mathematical Magazine (1995), 3–5
+  relationship: background
+  author_endorsement: not-contacted
+  note: Poses Erdős Problem 649 concerning greatest prime factors of consecutive integers n and n + 1.
+- title: 'Erdős Problem #649'
+  authors:
+  - Thomas F. Bloom
+  id: https://www.erdosproblems.com/649
+  type: web discussion
+  location: erdosproblems.com/649
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Pertains to Erdos649.erdos_649. Records Erdős Problem 649 and the elementary counterexample
+    (p, q) = (2, 7) showing 2^k != -1 (mod 7). Background results noted on the page (Mahler's
+    1935 finiteness result, Alan Tong's stronger refutation for infinitely many q per fixed p,
+    and Sampaio's (19, 2) example) are not formalized here.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Uses verbatim theorem statements from FormalConjectures/ErdosProblems/459.lean and
+    FormalConjectures/ErdosProblems/649.lean and the verbatim helper definition Nat.maxPrimeFac
+    from FormalConjecturesForMathlib/Data/Nat/MaxPrimeFac.lean.
+- id: https://github.com/Woett/Lean-files/blob/main/ErdosProblem459.lean
+  relationship: independent
+  note: Prior external Lean 4 formalization linked in upstream FormalConjectures/ErdosProblems/459.lean
+    for Erdos459.erdos_459 and Erdos459.erdos_459.variants.upper_tight. This submission provides an
+    independent self-contained Mathlib proof.
+- id: https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos649.lean#L488
+  relationship: independent
+  note: Prior external Lean 4 formalization linked in upstream FormalConjectures/ErdosProblems/649.lean
+    for Erdos649.erdos_649. This submission provides an independent self-contained Mathlib proof via
+    the (2, 7) congruence counterexample.
+status:
+  scope: >-
+    Proves Erdos459.erdos_459, Erdos459.erdos_459.variants.upper_tight, and Erdos649.erdos_649
+    in full without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.3-astra
+    framework: OpenAI Codex CLI
+    tool_setup: >-
+      AI-assisted Lean 4 proof drafting, Palomar packaging, and metadata auditing using OpenAI Codex CLI
+      and Antigravity orchestration, verified by GitHub Actions Palomar Preflight (Lean 4 v4.35.0-rc2 +
+      Palomar Lake Comparator nanoda + con-ron) allowing only standard axioms (propext, Classical.choice,
+      Quot.sound).
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean verification
+    prompting_notes: >-
+      Drafted standalone Lean 4 proofs matching upstream FormalConjectures PRs #9913 and #9914 without
+      sorry, exact?, native_decide, or nonstandard axioms, and audited prose and metadata against Palomar
+      policy prompts.
+  notes: >-
+    Proofs and standalone Palomar packaging were prepared with AI coding assistance and checked with
+    automated Lean compilation and Palomar Lake Comparator verification. Completed human checks prior to
+    submission were limited to maintainer znhjsnb verifying statement alignment against upstream
+    FormalConjectures files, checking for zero sorry or nonstandard axioms, and approving repository
+    publication. No independent human mathematical peer review of this Palomar repository has been
+    completed; upstream PRs #9913 and #9914 in google-deepmind/formal-conjectures remain open pending
+    Palomar evaluation.
+fidelity:
+  divergences: >-
+    None known. All three theorem signatures match FormalConjectures/ErdosProblems/459.lean and
+    FormalConjectures/ErdosProblems/649.lean verbatim, and Nat.maxPrimeFac is copied verbatim from
+    FormalConjecturesForMathlib/Data/Nat/MaxPrimeFac.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: >-
+    Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with upstream FormalConjectures files
+    (459.lean, 649.lean, and MaxPrimeFac.lean), checked Solution.lean for zero sorry, exact?,
+    native_decide, or nonstandard axioms, and assembled submission metadata. Upstream maintainer
+    review on google-deepmind/formal-conjectures PRs #9913 and #9914 requested Palomar registration
+    or editorial evaluation before merging those PRs. Palomar mechanical verification and editorial
+    review are automated.
+alignment:
+  statements:
+  - source: FormalConjectures/ErdosProblems/459.lean::Erdos459.erdos_459
+    lean: Erdos459.erdos_459
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/459.lean (baseline bounds u + 2 <= f(u) <= u^2 for u >= 2).
+  - source: FormalConjectures/ErdosProblems/459.lean::Erdos459.erdos_459.variants.upper_tight
+    lean: Erdos459.erdos_459.variants.upper_tight
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/459.lean (f(p) = p^2 for prime p).
+  - source: FormalConjectures/ErdosProblems/649.lean::Erdos649.erdos_649
+    lean: Erdos649.erdos_649
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/649.lean (disproof via (p, q) = (2, 7)).
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdős Problems database, and the Google DeepMind Formal Conjectures repository.

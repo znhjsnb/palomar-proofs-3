@@ -1,0 +1,18 @@
+name: Palomar Preflight (Erdos 459 & 649)
+
+on:
+  push:
+    branches: [erdos-459-649]
+  workflow_dispatch:
+
+jobs:
+  preflight-erdos-459-649:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: e45964900001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","formalization_metadata_path":"formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
